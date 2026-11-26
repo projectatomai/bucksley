@@ -1,0 +1,8 @@
+{
+  "name": "bucksley-connect",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "connect.bucksley.ai", "custom_domain": true }],
+  "observability": { "enabled": false }
+}

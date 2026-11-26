@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bucksley Directions</title>
+<style>
+:root{--pbg:#F3F3EF;--pcard:#FFFFFF;--pink:#17191A;--pink2:#5A6163;--pline:#DEDFD9;--pacc:#17805E;--paccink:#fff}
+@media (prefers-color-scheme:dark){:root{--pbg:#0E1011;--pcard:#17191B;--pink:#F1F2EF;--pink2:#A3A9A9;--pline:#2B2F31;--pacc:#3DD6A0;--paccink:#06241A}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pbg);color:var(--pink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+h1,h2,h3,h4,h5,h6,p{margin:0}
+.top{padding:40px 0 8px}
+.brand{font-weight:700;font-size:15px;letter-spacing:.01em;color:var(--pacc)}
+.top h1{font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.025em;margin:10px 0 14px;text-wrap:balance}
+.top p{max-width:62ch;color:var(--pink2);font-size:17px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.jump a{border-radius:999px;border:1px solid var(--pline);background:var(--pcard);color:var(--pink);text-decoration:none;padding:9px 16px;font-size:14px;font-weight:600}
+.jump a:first-child{background:var(--pacc);border-color:var(--pacc);color:var(--paccink)}
+.rec{margin:28px 0 0;border:1px solid var(--pline);background:var(--pcard);border-radius:20px;padding:22px}
+.rec .num{color:var(--pacc)}
+.rec h3{font-size:22px;letter-spacing:-.01em;margin:4px 0 10px}
+.rec ul{margin:0;padding-left:18px;color:var(--pink2);max-width:78ch}
+.rec li{margin:6px 0}.rec li b{color:var(--pink)}
+.dir{padding:56px 0 0;scroll-margin-top:8px}
+.num{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--pink2)}
+.dh h2{font-size:clamp(30px,4.4vw,44px);letter-spacing:-.025em;line-height:1.1;margin:4px 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.recb{font-size:12px;letter-spacing:.04em;font-weight:700;background:var(--pacc);color:var(--paccink);border-radius:999px;padding:5px 12px}
+.feel{color:var(--pink2);font-size:17px;max-width:66ch}
+.spec{display:grid;grid-template-columns:1fr 1fr 1.7fr;gap:16px;margin:22px 0 16px}
+.pc{border:1px solid var(--pline);background:var(--pcard);border-radius:20px;padding:18px;min-width:0}
+.pc h5{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--pink2);margin-bottom:12px}
+.pc h5.mt{margin-top:20px}
+.sm{font-size:13.5px;line-height:1.45;color:var(--pink2);margin-top:10px}
+.pm+.pm{margin-top:14px}
+.pml{font-size:12.5px;font-weight:600;margin-bottom:6px}
+.sws{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.sws i{display:block;height:34px;border-radius:9px;border:1px solid var(--pline)}
+.sws b{display:block;font-size:10.5px;font-weight:600;margin-top:5px}
+.sws code{display:block;font:9.5px/1.3 ui-monospace,"SF Mono",Menlo,monospace;color:var(--pink2);overflow-wrap:anywhere}
+.cats{display:flex;align-items:center;gap:6px;margin-top:9px;font-size:11.5px;color:var(--pink2)}
+.cats span{margin-right:4px}.cats i{width:16px;height:16px;border-radius:50%}
+.type{border-radius:14px;padding:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-family:var(--ui)}
+.type .t1{font-family:var(--disp);font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.type .t2{font-size:26px;font-weight:600;letter-spacing:-.02em;margin:2px 0 4px}
+.type .t3{font-size:12.5px;color:var(--ink2)}
+.al .type .t1,.type.al .t1{font-weight:600;letter-spacing:-.01em}
+.type.ah .t1{font-weight:800;letter-spacing:-.035em}
+.type.ah .t2{font-size:22px;font-weight:500;letter-spacing:-.04em}
+.icn{display:flex;gap:14px;align-items:center}
+.icn svg{width:76px;height:76px;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.18))}
+.icn b{font-size:15px}.icn .sm{margin-top:2px}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-family:var(--ui);font-size:12px}
+.mini{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.ml{font-size:11px;font-weight:600;color:var(--ink2);margin-bottom:10px}
+.stages{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:16px}
+.stage{container-type:inline-size;border-radius:24px;padding:26px;display:flex;flex-direction:column;align-items:center;gap:16px;min-width:0}
+.cap{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.cap.ondark{color:rgba(255,255,255,.72)}.cap.onlight{color:rgba(0,0,0,.62)}
+footer{padding:56px 0 40px;color:var(--pink2);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+@media (max-width:1040px){.spec{grid-template-columns:1fr 1fr}.pc.wide{grid-column:1/-1}.stages{grid-template-columns:1fr}}
+@media (max-width:640px){.spec{grid-template-columns:1fr}.minis{grid-template-columns:1fr}.stage{padding:12px 10px 16px;border-radius:20px}.dir{padding-top:44px}.top{padding-top:28px}.sws{grid-template-columns:repeat(3,1fr)}}
+
+/* ===== shared mock pieces (em based) ===== */
+.fig{font-family:var(--fig);font-variant-numeric:tabular-nums}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.mut{color:var(--ink2)}
+.mac{width:100%;font-size:clamp(10.5px,1.72cqw,13.5px);line-height:1.35;background:var(--bg);color:var(--ink);font-family:var(--ui);border-radius:1em;border:1px solid var(--line);overflow:hidden;display:flex;box-shadow:0 22px 44px rgba(0,0,0,.26)}
+.sb{width:15.5em;flex:none;background:var(--side);border-right:1px solid var(--line);padding:1em .8em 1em;display:flex;flex-direction:column}
+.main{flex:1;min-width:0;padding:1.1em 1.5em 1.5em}
+.tl{display:flex;gap:.5em;margin:0 0 1.2em .2em}.tl i{width:.8em;height:.8em;border-radius:50%;background:#FF5F57}.tl i:nth-child(2){background:#FEBC2E}.tl i:nth-child(3){background:#28C840}
+.sb h6,.ph h6{font-size:.78em;font-weight:600;color:var(--ink2);margin:1.3em .6em .4em;letter-spacing:.02em}
+.sbf{margin-top:auto;padding:1.4em .6em 0;font-size:.78em;color:var(--ink2)}
+.lbl{font-size:.82em;color:var(--ink2);font-weight:500}
+.sc{text-transform:uppercase;letter-spacing:.1em;font-size:.72em;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:.42em 1.05em;font-size:.9em;font-weight:600;font-style:normal;white-space:nowrap}
+.btn.pri{background:var(--acc);color:var(--accink)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.chip{display:inline-flex;align-items:center;border-radius:999px;padding:.3em .8em;font-size:.84em;font-weight:600;background:var(--card);color:var(--ink);white-space:nowrap}
+.chip.posc{background:color-mix(in srgb,var(--pos) 15%,transparent);color:var(--pos)}
+.seg{display:inline-flex;border-radius:999px;background:var(--card);padding:.18em;box-shadow:inset 0 0 0 1px var(--line);flex:none}
+.seg i{font-style:normal;font-size:.84em;font-weight:600;padding:.28em .8em;border-radius:999px;color:var(--ink2)}
+.seg i.on{background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.12)}
+.bar{display:flex;align-items:center;gap:.8em;margin-bottom:1.1em}
+.ttl{font-size:1.15em;font-weight:700;margin-right:auto;font-family:var(--disp)}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:.5em 1em;margin-bottom:.9em}
+.big{font-size:2.5em;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.sech{display:flex;align-items:center;justify-content:space-between;margin:1.5em 0 .5em}
+.sech b{font-size:1em;font-weight:700;font-family:var(--disp)}
+.cols2{display:grid;grid-template-columns:1.25fr 1fr;gap:0 1.8em}
+.cardp{background:var(--card);border-radius:1em;padding:1em}
+.tip{margin-top:.8em}.tip p{font-size:.92em;margin:.3em 0 .8em;text-wrap:pretty}
+.tx{display:flex;align-items:center;gap:.8em;padding:.62em 0;border-top:1px solid var(--line)}
+.tx .tm{flex:1;min-width:0;display:flex;flex-direction:column}
+.tx .tm b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .tm span{font-size:.82em;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx>.fig{font-weight:600;white-space:nowrap}
+.av{width:2.5em;height:2.5em;flex:none;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.8em;font-weight:700;background:color-mix(in srgb,var(--k) 20%,transparent);color:color-mix(in srgb,var(--k) 70%,var(--ink))}
+.av.sq{border-radius:.7em}
+/* charts */
+.ch{position:relative}
+.ch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.xl{display:flex;justify-content:space-around;margin-top:.5em;font-size:.76em;color:var(--ink2)}
+.yl{position:absolute;right:0;transform:translateY(-115%);font-size:.72em;color:var(--ink2);font-family:var(--fig)}
+.yl.on{right:auto;left:.5em;color:var(--bg);opacity:.8;font-weight:600}
+.dot{position:absolute;width:.8em;height:.8em;border-radius:50%;background:var(--acc);box-shadow:0 0 0 .25em var(--bg);transform:translate(-50%,-50%)}
+.dot.sq{background:var(--ink);box-shadow:0 0 0 .2em var(--bg)}
+.pt{position:absolute;width:.42em;height:.42em;border-radius:50%;background:var(--ink);box-shadow:0 0 0 .14em var(--bg);transform:translate(-50%,-50%)}
+.note{position:absolute;font-size:.76em;line-height:1.25;color:var(--ink2);font-family:var(--disp);font-style:italic}
+.note b{color:var(--ink);font-style:normal;font-size:1.1em}
+.sbar{display:flex;gap:2px;height:.9em;border-radius:999px;overflow:hidden}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:.45em 1.2em;margin-top:.9em;font-size:.88em}
+.leg.one{grid-template-columns:1fr;margin-top:0;flex:1;min-width:0}
+.leg div{display:flex;align-items:center;gap:.5em;min-width:0}
+.leg i{width:.62em;height:.62em;border-radius:50%;flex:none}
+.leg span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}
+.leg b{font-weight:600}
+.rank div{display:grid;grid-template-columns:1fr auto;gap:.1em .6em;padding:.34em 0;font-size:.92em}
+.rank b{font-weight:600}
+.rank i{grid-column:1/-1;height:1px;background:var(--line);display:block}
+.rank u{display:block;height:3px;margin-top:-1px;background:var(--ink)}
+.donutrow{display:flex;align-items:center;gap:1em}
+.donut{position:relative;width:6.6em;height:6.6em;flex:none}
+.donut svg{width:100%;height:100%}
+.donut div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.donut b{font-size:.95em;font-weight:600;letter-spacing:-.04em}.donut span{font-size:.72em;color:var(--ink2)}
+.bud .b{padding:.5em 0}
+.bh{display:flex;justify-content:space-between;align-items:baseline;gap:.6em;font-weight:600;font-size:.95em}
+.bh em{font-style:normal;font-weight:500;font-size:.88em;color:var(--ink2)}.bh em.neg{color:var(--neg)}
+.cap2{}
+.bud .cap{position:relative;height:.7em;border-radius:999px;background:var(--line);margin:.4em 0 .3em;font-size:1em;letter-spacing:0;align-self:auto}
+.bud .cap u{display:block;height:100%;border-radius:999px;background:var(--acc)}
+.bud .cap s,.rule s{position:absolute;top:-.25em;bottom:-.25em;width:2px;background:var(--ink);border-radius:1px}
+.bf{font-size:.8em;color:var(--ink2)}
+.led .bh b{font-size:1.25em;font-weight:600}.led .bh small{font-size:.66em;color:var(--ink2);font-weight:400;font-family:var(--ui)}
+.led .bh span{font-family:var(--disp);font-size:1.1em}
+.rule{position:relative;height:1px;background:var(--ink2);margin:.6em 0 .5em}
+.rule u{position:absolute;left:0;top:-2px;height:5px;background:var(--ink)}
+.rule s{top:-.45em;bottom:-.45em;width:1px;background:var(--acc)}
+.led .bf em{font-style:italic;font-family:var(--disp)}.led .bf em.neg{color:var(--neg)}
+.rings{display:grid;grid-template-columns:1fr 1fr;gap:.8em .6em}
+.ring{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:.88em;line-height:1.3}
+.rg{position:relative;width:4.4em;height:4.4em;margin-bottom:.3em}.rg svg{width:100%;height:100%}
+.rg b{position:absolute;inset:0;display:grid;place-items:center;font-size:.86em;font-weight:600;letter-spacing:-.04em}
+.ring span{font-weight:600}.ring em{font-style:normal;font-size:.84em;color:var(--ink2)}
+
+/* ===== phone ===== */
+.ph{width:300px;max-width:100%;font-size:13.5px;line-height:1.35;background:var(--bg);color:var(--ink);font-family:var(--ui);border-radius:36px;border:1px solid var(--line);padding:22px 16px 12px;display:flex;flex-direction:column;min-height:620px;box-shadow:0 22px 44px rgba(0,0,0,.24)}
+.phh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}
+.ph h4{font-size:2em;font-weight:700;letter-spacing:-.025em;line-height:1.1;font-family:var(--disp)}
+.ph h6{margin:1.1em .2em .5em}
+.search{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);padding:.62em 1em;font-size:.94em}
+.search span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search em{font-style:normal;font-size:.74em;font-weight:700;color:var(--acc);white-space:nowrap}
+.tx.card{background:var(--card);border:0;border-radius:1.1em;padding:.75em .9em;margin-bottom:.5em}
+.swipe{position:relative;border-radius:1.1em;background:var(--pos);margin-bottom:.5em;overflow:hidden}
+.swipe .act{position:absolute;left:0;top:0;bottom:0;width:6.6em;display:grid;place-items:center;font-weight:700;font-size:.9em;color:var(--accink)}
+.swipe .slid{margin:0;transform:translateX(6.6em);border-radius:1.1em 0 0 1.1em}
+.hint{text-align:center;font-size:.8em;color:var(--ink2);margin:.7em 0}
+.tabs{margin-top:auto;display:flex;justify-content:space-between;gap:4px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);padding:4px}
+.tabs span{flex:1;text-align:center;font-size:.82em;font-weight:600;color:var(--ink2);padding:.6em 0;border-radius:999px}
+.tabs span.on{background:var(--acc);color:var(--accink)}
+
+/* ===== Evergreen ===== */
+.ev .nav{display:flex;flex-direction:column;gap:.1em}
+.ev .nav span{padding:.42em .7em;border-radius:.6em;font-weight:500}
+.ev .nav .on{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-weight:600}
+.ac{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .6em;padding:.36em .7em}
+.ac span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ac b{font-weight:500;color:var(--ink2);font-size:.94em}.ac b.neg{color:var(--neg)}
+.ev .big,.ev .ph h4{font-family:var(--fig)}
+.ev .ph h4{font-family:var(--ui)}
+
+/* ===== Almanac ===== */
+.al .sb{padding-left:1.1em;padding-right:1.1em}
+.al .sb h6{margin-left:0;font-family:var(--disp);font-style:italic;font-size:.95em;font-weight:400;border-bottom:1px solid var(--ink);padding-bottom:.3em;color:var(--ink)}
+.al .sbig{font-size:1.9em;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.lg{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 .6em;padding:.5em 0;border-bottom:1px dotted var(--line)}
+.lg span{display:flex;flex-direction:column;max-width:100%}
+.lg small{font-size:.76em;color:var(--ink2)}
+.lg b{font-weight:500;font-size:1.05em}
+.al .sbf{padding-left:0;font-style:italic;font-family:var(--disp)}
+.navp{display:flex;flex-wrap:wrap;gap:.3em;margin-right:auto}
+.navp i{font-style:normal;font-size:.9em;font-weight:600;padding:.35em .9em;border-radius:999px;color:var(--ink2)}
+.navp i.on{background:var(--ink);color:var(--bg)}
+.head{font-family:var(--disp);font-weight:500;font-size:1.95em;line-height:1.15;letter-spacing:-.015em;margin:.25em 0 .9em;max-width:22em;text-wrap:balance}
+.head em{font-style:italic;color:var(--pos)}
+.al .sech b,.al .ttl{font-weight:600;font-size:1.15em}
+.rule2{border-top:2px solid var(--ink);padding-top:.7em;margin-top:1.3em}
+.gh{font-size:.72em;text-transform:uppercase;letter-spacing:.1em;color:var(--ink2);font-weight:600;padding:.9em 0 .35em;border-bottom:1px solid var(--line)}
+.tr{display:grid;grid-template-columns:1.3fr 1fr 1.1fr auto;gap:1em;align-items:baseline;padding:.52em 0;border-bottom:1px solid var(--line)}
+.tr b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr i{font-family:var(--disp);color:var(--ink2)}.tr span{color:var(--ink2);font-size:.9em}
+.tr .fig{font-size:1.08em;text-align:right;color:var(--ink)}.tr .fig.pos{color:var(--pos)}
+.al .ph h4{font-weight:600;letter-spacing:-.015em}
+.tot{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:.7em 0 .8em;margin-bottom:.4em;display:flex;align-items:baseline;gap:.7em}
+.tot b{font-size:2.3em;font-weight:600;line-height:1}.tot span{font-size:.86em;color:var(--ink2);font-family:var(--disp);font-style:italic}
+.al .ph .bud .b{padding:.7em 0 .5em}
+.al .tip{background:transparent;box-shadow:inset 0 0 0 1px var(--line);margin:.9em 0 1em}
+.al .tip p{font-family:var(--disp);font-size:1em;line-height:1.4}
+.al .tabs span.on{background:var(--ink);color:var(--bg)}
+.al .seg i.on{background:var(--ink);color:var(--bg);box-shadow:none}
+
+/* ===== Afterhours ===== */
+.ah .nav{display:flex;flex-wrap:wrap;gap:.3em}
+.ah .nav span{font-size:.88em;font-weight:700;padding:.36em .85em;border-radius:999px;color:var(--ink2)}
+.ah .nav .on{background:var(--acc);color:var(--accink)}
+.acard{display:flex;align-items:flex-end;justify-content:space-between;gap:.5em;background:var(--card);border-radius:.9em;padding:.65em .75em;margin-bottom:.45em}
+.acard div{display:flex;flex-direction:column;min-width:0}
+.acard span{font-size:.8em;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acard b{font-weight:600;font-size:1.02em;letter-spacing:-.04em}
+.sp{display:flex!important;flex-direction:row!important;align-items:flex-end;gap:2px;height:1.9em;flex:none}
+.sp i{width:.26em;border-radius:1px}
+.ah .big{font-weight:600;letter-spacing:-.06em;font-size:2.7em;margin:.05em 0 .15em}.ah .big small{font-size:.5em;color:var(--ink2)}
+.ah .lbl{text-transform:uppercase;letter-spacing:.1em;font-size:.72em;font-weight:700}
+.ah .hero{align-items:flex-start}
+.keys{display:flex;flex-wrap:wrap;gap:.3em 1.3em;font-size:.88em;color:var(--ink2);margin-bottom:.8em}
+.keys span{display:flex;align-items:center;gap:.45em}.keys i{width:.7em;height:.7em;border-radius:.2em}.keys b{color:var(--ink);font-weight:500;letter-spacing:-.04em}
+.ah .ch svg{border-radius:.8em;overflow:hidden}
+.ah .sech b,.ah .ttl{font-weight:800;letter-spacing:-.02em;font-size:1.1em}
+.ah .tx .dt{width:4em;font-size:.82em;color:var(--ink2);letter-spacing:-.04em}
+.ah .tx>.fig{letter-spacing:-.04em;font-weight:500;min-width:6.2em;text-align:right}
+.tag{font-size:.8em;font-weight:700;border-radius:999px;padding:.22em .75em;background:color-mix(in srgb,var(--k) 20%,transparent);color:color-mix(in srgb,var(--k) 68%,var(--ink));white-space:nowrap}
+.ask{display:flex;align-items:center;gap:.8em;margin-top:1.2em;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);padding:.4em .4em .4em 1.2em}
+.ask span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2);font-size:.94em}
+.ah .ph h4{font-weight:800;letter-spacing:-.04em}
+.deck{position:relative;margin:26px 0 12px}
+.deck>i{position:absolute;left:20px;right:20px;top:-16px;height:40px;border-radius:20px 20px 0 0;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);opacity:.7}
+.deck>i+i{left:10px;right:10px;top:-8px;opacity:1}
+.dcard{position:relative;background:var(--bg);border-radius:22px;box-shadow:inset 0 0 0 1.5px var(--ink);padding:16px}
+.dtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.dm{font-size:1.25em;font-weight:800;letter-spacing:-.02em}
+.da{font-size:2.3em;font-weight:500;letter-spacing:-.06em;line-height:1.15}
+.dmeta{display:flex;justify-content:space-between;font-size:.84em;color:var(--ink2);margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.dnote{margin-top:10px;font-size:.86em;background:var(--card);border-radius:12px;padding:8px 10px}
+.dbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dbtn .btn{padding:.75em .5em;font-size:.94em}
+.ah .ph .tx{padding:.5em 0}
+.ah .ph .tabs{margin-top:auto}
+.mini .rg{width:3.8em;height:3.8em}
+.mini .donutrow{flex-direction:column;align-items:stretch}.mini .donut{width:6.4em;height:6.4em;align-self:center}
+.onecol .leg{grid-template-columns:1fr}
+.mini .leg{grid-template-columns:1fr;font-size:.86em;gap:.3em}
+.mini .rank div{font-size:.88em;padding:.22em 0}
+.mini .bud .b{padding:.3em 0}
+
+/* narrow mac window */
+@container (max-width:600px){
+ .mac{border-radius:.9em}
+ .sb{width:10.4em;padding:.8em .5em}
+ .al .sb{padding-left:.7em;padding-right:.7em}
+ .main{padding:.9em .9em 1em}
+ .hn{display:none!important}
+ .cols2{grid-template-columns:1fr}
+ .big{font-size:2em}.ah .big{font-size:1.95em}
+ .head{font-size:1.45em}
+ .tr{grid-template-columns:1fr auto}
+ .ac span,.lg span{white-space:normal}
+ .acard{flex-direction:column;align-items:stretch}.sp{display:none!important}
+ .seg i{padding:.28em .55em}
+ .bar{gap:.5em}
+ .note{font-size:.7em}
+}
+.ev{--ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;--disp:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;--fig:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif}
+.ev.light{--bg:#FFFFFF;--side:#F2F5F3;--card:#F6F8F7;--ink:#14201B;--ink2:#5F6E67;--line:#E1E6E3;--acc:#17805E;--accink:#FFFFFF;--pos:#17805E;--neg:#C8442E;--c1:#17805E;--c2:#2F6FDE;--c3:#D98A1F;--c4:#8A5BD6;--c5:#D4577A;--c6:#98A49F}
+.ev.dark{--bg:#101513;--side:#161C19;--card:#1B2320;--ink:#EEF3F0;--ink2:#96A49D;--line:#28322D;--acc:#3DD6A0;--accink:#06241A;--pos:#3DD6A0;--neg:#FF7A66;--c1:#3DD6A0;--c2:#6AA3FF;--c3:#F2B25C;--c4:#B08CF5;--c5:#F283A3;--c6:#6F7C76}
+.al{--ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;--disp:ui-serif,"New York","Iowan Old Style",Georgia,serif;--fig:ui-serif,"New York","Iowan Old Style",Georgia,serif}
+.al.light{--bg:#FAF6EC;--side:#F1EADA;--card:#FFFDF6;--ink:#211D17;--ink2:#756B5C;--line:#DCD2BD;--acc:#B4532A;--accink:#FFF8EC;--pos:#4F6B3A;--neg:#9B2C2C;--c1:#B4532A;--c2:#4F6B3A;--c3:#C0902A;--c4:#3F5F7A;--c5:#8A4A6B;--c6:#A39A88}
+.al.dark{--bg:#1B1815;--side:#221E1A;--card:#27221D;--ink:#F3ECDD;--ink2:#AEA391;--line:#3B352C;--acc:#E38B5E;--accink:#2A150B;--pos:#A5C487;--neg:#EC8080;--c1:#E38B5E;--c2:#A5C487;--c3:#E3BD5E;--c4:#86A9C7;--c5:#C58BAA;--c6:#7D7466}
+.ah{--ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;--disp:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;--fig:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.ah.light{--bg:#FFFFFF;--side:#F2F1FB;--card:#F5F4FC;--ink:#14132B;--ink2:#66657F;--line:#E1DFF0;--acc:#5B3DF0;--accink:#FFFFFF;--pos:#3C8500;--neg:#DB2350;--c1:#5B3DF0;--c2:#5FA800;--c3:#0E9AC2;--c4:#E07A10;--c5:#DB2350;--c6:#A3A2B8}
+.ah.dark{--bg:#0D0E17;--side:#12131F;--card:#191B2B;--ink:#F2F2FA;--ink2:#9092AC;--line:#272A3F;--acc:#8A6BFF;--accink:#FFFFFF;--pos:#B6F24A;--neg:#FF5C7A;--c1:#8A6BFF;--c2:#B6F24A;--c3:#35C9F0;--c4:#FF9F43;--c5:#FF5C7A;--c6:#5B5E78}
+</style></head>
+<body><div class="wrap">
+<header class="top">
+<div class="brand">Bucksley</div>
+<h1>Three directions for how Bucksley looks and feels</h1>
+<p>Bucksley is a free, read-only money app for Mac and iPhone. Each direction below shows the same accounts, the same week of transactions and the same budgets, so the only thing that changes is the character.</p>
+<nav class="jump"><a href="#evergreen">1 &middot; Evergreen</a><a href="#almanac">2 &middot; Almanac</a><a href="#afterhours">3 &middot; Afterhours</a></nav>
+</header>
+<section class="rec"><div class="num">Recommendation</div><h3>Go with Evergreen</h3>
+<ul>
+<li><b>It feels the most like a Mac and iPhone app.</b> It uses the system typefaces and standard controls, so it will hold up next to Apple&rsquo;s own apps and is the quickest to build well.</li>
+<li><b>The charts get all the attention.</b> The interface stays neutral, so the only strong color on screen is your data.</li>
+<li><b>Light and dark are equally good.</b> Almanac is at its best in light, and Afterhours in dark.</li>
+<li><b>Worth borrowing:</b> Almanac&rsquo;s plain-language headline above the chart, and Afterhours&rsquo; breakdown of what net worth is made of.</li>
+</ul></section>
+<section class="dir" id="evergreen">
+<div class="dh"><div class="num">Direction 1</div><h2>Evergreen <span class="recb">Recommended</span></h2><p class="feel">Quiet, native and trustworthy. It looks like Apple made a finance app, and the charts carry all the color.</p></div>
+<div class="spec">
+<div class="pc"><h5>Palette</h5><div class="pm"><div class="pml">Light</div><div class="sws"><div><i style="background:#FFFFFF"></i><b>Window</b><code>#FFFFFF</code></div><div><i style="background:#F2F5F3"></i><b>Sidebar</b><code>#F2F5F3</code></div><div><i style="background:#14201B"></i><b>Ink</b><code>#14201B</code></div><div><i style="background:#17805E"></i><b>Accent</b><code>#17805E</code></div><div><i style="background:#17805E"></i><b>Gain</b><code>#17805E</code></div><div><i style="background:#C8442E"></i><b>Loss</b><code>#C8442E</code></div></div>
+<div class="cats"><span>Categories</span><i style="background:#17805E" title="#17805E"></i><i style="background:#2F6FDE" title="#2F6FDE"></i><i style="background:#D98A1F" title="#D98A1F"></i><i style="background:#8A5BD6" title="#8A5BD6"></i><i style="background:#D4577A" title="#D4577A"></i><i style="background:#98A49F" title="#98A49F"></i></div></div><div class="pm"><div class="pml">Dark</div><div class="sws"><div><i style="background:#101513"></i><b>Window</b><code>#101513</code></div><div><i style="background:#161C19"></i><b>Sidebar</b><code>#161C19</code></div><div><i style="background:#EEF3F0"></i><b>Ink</b><code>#EEF3F0</code></div><div><i style="background:#3DD6A0"></i><b>Accent</b><code>#3DD6A0</code></div><div><i style="background:#3DD6A0"></i><b>Gain</b><code>#3DD6A0</code></div><div><i style="background:#FF7A66"></i><b>Loss</b><code>#FF7A66</code></div></div>
+<div class="cats"><span>Categories</span><i style="background:#3DD6A0" title="#3DD6A0"></i><i style="background:#6AA3FF" title="#6AA3FF"></i><i style="background:#F2B25C" title="#F2B25C"></i><i style="background:#B08CF5" title="#B08CF5"></i><i style="background:#F283A3" title="#F283A3"></i><i style="background:#6F7C76" title="#6F7C76"></i></div></div></div>
+<div class="pc"><h5>Type</h5><div class="type ev light"><div class="t1">Net worth</div><div class="t2 fig">$184,046.89</div><div class="t3">Trader Joe&rsquo;s &middot; Groceries &middot; Nov 24</div></div><p class="sm">SF Pro Text for the interface, SF Pro Rounded for every dollar figure. Tabular numerals throughout.</p>
+<h5 class="mt">App icon</h5><div class="icn"><svg viewBox="0 0 120 120" role="img" aria-label="Evergreen icon: an antler whose tines rise like a bar chart"><defs><linearGradient id="ievg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FB083"/><stop offset="1" stop-color="#0E5A42"/></linearGradient></defs><rect width="120" height="120" rx="27" fill="url(#ievg)"/><path d="M26 94C30 66 56 52 96 40M43 67L38 46M61 54L58 28M80 45L80 18" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Bucksley</b><p class="sm">A single antler whose tines climb like a bar chart, white on evergreen.</p></div></div></div>
+<div class="pc wide"><h5>Chart style</h5><div class="minis ev light">
+<div class="mini"><div class="ml">Net worth</div><div class="ch" style="height:6.5em"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.30"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></linearGradient></defs>
+<line x1="0" x2="100" y1="85.11" y2="85.11" style="stroke:var(--line)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="100" y1="53.19" y2="53.19" style="stroke:var(--line)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="100" y1="21.28" y2="21.28" style="stroke:var(--line)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M0.00,82.55C1.38,81.63 5.52,77.34 8.27,77.02C11.03,76.70 13.79,81.91 16.55,80.64C19.30,79.36 22.06,72.48 24.82,69.36C27.58,66.24 30.33,62.59 33.09,61.91C35.85,61.24 38.61,66.70 41.36,65.32C44.12,63.94 46.88,56.77 49.64,53.62C52.39,50.46 55.15,48.76 57.91,46.38C60.67,44.01 63.42,40.04 66.18,39.36C68.94,38.69 71.70,44.61 74.45,42.34C77.21,40.07 79.97,30.69 82.73,25.74C85.48,20.80 89.62,14.84 91.00,12.66L91,100L0,100Z" fill="url(#g4)"/><path d="M0.00,82.55C1.38,81.63 5.52,77.34 8.27,77.02C11.03,76.70 13.79,81.91 16.55,80.64C19.30,79.36 22.06,72.48 24.82,69.36C27.58,66.24 30.33,62.59 33.09,61.91C35.85,61.24 38.61,66.70 41.36,65.32C44.12,63.94 46.88,56.77 49.64,53.62C52.39,50.46 55.15,48.76 57.91,46.38C60.67,44.01 63.42,40.04 66.18,39.36C68.94,38.69 71.70,44.61 74.45,42.34C77.21,40.07 79.97,30.69 82.73,25.74C85.48,20.80 89.62,14.84 91.00,12.66" fill="none" style="stroke:var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+
+<i class="dot" style="left:91.00%;top:12.66%"></i></div><div class="xl" style="padding-right:9%"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div></div>
+<div class="mini"><div class="ml">Spending by category</div><div class="sbar"><i style="flex:486;background:var(--c1)"></i><i style="flex:312;background:var(--c2)"></i><i style="flex:241;background:var(--c3)"></i><i style="flex:189;background:var(--c6)"></i><i style="flex:148;background:var(--c4)"></i><i style="flex:64;background:var(--c5)"></i></div>
+<div class="leg"><div><i style="background:var(--c1)"></i><span>Groceries</span><b class="fig">$486</b></div><div><i style="background:var(--c2)"></i><span>Dining</span><b class="fig">$312</b></div><div><i style="background:var(--c3)"></i><span>Home</span><b class="fig">$241</b></div><div><i style="background:var(--c6)"></i><span>Other</span><b class="fig">$189</b></div><div><i style="background:var(--c4)"></i><span>Gas</span><b class="fig">$148</b></div><div><i style="background:var(--c5)"></i><span>Subscriptions</span><b class="fig">$64</b></div></div></div>
+<div class="mini"><div class="ml">Budget progress</div><div class="bud"><div class="b"><div class="bh"><span>Groceries</span><em>$114 left</em></div><div class="cap"><u style="width:81.0%"></u><s style="left:83%"></s></div><div class="bf fig">$486 of $600</div></div><div class="b"><div class="bh"><span>Dining</span><em class="neg">$12 over</em></div><div class="cap"><u style="width:100.0%;background:var(--neg)"></u><s style="left:83%"></s></div><div class="bf fig">$312 of $300</div></div><div class="b"><div class="bh"><span>Gas</span><em>$52 left</em></div><div class="cap"><u style="width:74.0%"></u><s style="left:83%"></s></div><div class="bf fig">$148 of $200</div></div></div></div></div>
+<p class="sm">Net worth is one smooth line over a soft fade. Spending is a single stacked bar with a legend. Budgets are capsules with a tick showing where you should be today.</p></div>
+</div>
+<div class="stages">
+<div class="stage" style="background:#0F1F19"><div class="cap ondark">Mac &middot; Overview, light</div><div class="mac ev light">
+<aside class="sb"><div class="tl"><i></i><i></i><i></i></div>
+<div class="nav"><span class="on">Overview</span><span>Transactions</span><span>Budgets</span><span>Ask Bucksley</span></div>
+<h6>Cash</h6><div class="ac"><span>Everyday Checking</span><b class="fig">$4,812.40</b></div><div class="ac"><span>High-Yield Savings</span><b class="fig">$28,450.00</b></div>
+<h6>Credit</h6><div class="ac"><span>Sapphire Card</span><b class="fig neg">−$1,236.18</b></div>
+<h6>Investments</h6><div class="ac"><span>Brokerage</span><b class="fig">$142,380.55</b></div><div class="ac"><span>Crypto</span><b class="fig">$9,640.12</b></div>
+<div class="sbf">Read-only. Synced 2 min ago.</div></aside>
+<div class="main">
+<div class="bar"><b class="ttl">Overview</b><span class="seg"><i>1M</i><i>3M</i><i class="on">1Y</i><i>All</i></span><span class="btn pri hn">Ask Bucksley</span></div>
+<div class="hero"><div><div class="lbl">Net worth</div><div class="big fig">$184,046.89</div></div><span class="chip posc fig">+$32,847 &middot; 21.7% past year</span></div>
+<div class="ch" style="height:13em"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.30"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></linearGradient></defs>
+<line x1="0" x2="100" y1="85.11" y2="85.11" style="stroke:var(--line)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="100" y1="53.19" y2="53.19" style="stroke:var(--line)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="100" y1="21.28" y2="21.28" style="stroke:var(--line)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M0.00,82.55C1.38,81.63 5.52,77.34 8.27,77.02C11.03,76.70 13.79,81.91 16.55,80.64C19.30,79.36 22.06,72.48 24.82,69.36C27.58,66.24 30.33,62.59 33.09,61.91C35.85,61.24 38.61,66.70 41.36,65.32C44.12,63.94 46.88,56.77 49.64,53.62C52.39,50.46 55.15,48.76 57.91,46.38C60.67,44.01 63.42,40.04 66.18,39.36C68.94,38.69 71.70,44.61 74.45,42.34C77.21,40.07 79.97,30.69 82.73,25.74C85.48,20.80 89.62,14.84 91.00,12.66L91,100L0,100Z" fill="url(#g1)"/><path d="M0.00,82.55C1.38,81.63 5.52,77.34 8.27,77.02C11.03,76.70 13.79,81.91 16.55,80.64C19.30,79.36 22.06,72.48 24.82,69.36C27.58,66.24 30.33,62.59 33.09,61.91C35.85,61.24 38.61,66.70 41.36,65.32C44.12,63.94 46.88,56.77 49.64,53.62C52.39,50.46 55.15,48.76 57.91,46.38C60.67,44.01 63.42,40.04 66.18,39.36C68.94,38.69 71.70,44.61 74.45,42.34C77.21,40.07 79.97,30.69 82.73,25.74C85.48,20.80 89.62,14.84 91.00,12.66" fill="none" style="stroke:var(--acc)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+<span class="yl" style="top:85.11%">$150k</span><span class="yl" style="top:53.19%">$165k</span><span class="yl" style="top:21.28%">$180k</span>
+<i class="dot" style="left:91.00%;top:12.66%"></i></div><div class="xl" style="padding-right:9%"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div>
+<div class="cols2">
+<div><div class="sech"><b>Recent transactions</b><span class="btn ghost">See all</span></div>
+<div class="tx"><i class="av" style="--k:var(--c1)">TJ</i><div class="tm"><b>Trader Joe's</b><span>Groceries &middot; Nov 24</span></div><span class="fig">−$84.27</span></div><div class="tx"><i class="av" style="--k:var(--c4)">S</i><div class="tm"><b>Shell</b><span>Gas &middot; Nov 24</span></div><span class="fig">−$52.10</span></div><div class="tx"><i class="av" style="--k:var(--c5)">N</i><div class="tm"><b>Netflix</b><span>Subscriptions &middot; Nov 23</span></div><span class="fig">−$17.99</span></div><div class="tx"><i class="av" style="--k:var(--c3)">HD</i><div class="tm"><b>Home Depot</b><span>Home &middot; Nov 22</span></div><span class="fig">−$146.83</span></div><div class="tx"><i class="av" style="--k:var(--c6)">P</i><div class="tm"><b>Payroll deposit</b><span>Income &middot; Nov 20</span></div><span class="fig pos">+$3,420.00</span></div></div>
+<div><div class="sech"><b>Spending this month</b><span class="fig mut">$1,440</span></div>
+<div class="cardp onecol"><div class="sbar"><i style="flex:486;background:var(--c1)"></i><i style="flex:312;background:var(--c2)"></i><i style="flex:241;background:var(--c3)"></i><i style="flex:189;background:var(--c6)"></i><i style="flex:148;background:var(--c4)"></i><i style="flex:64;background:var(--c5)"></i></div>
+<div class="leg"><div><i style="background:var(--c1)"></i><span>Groceries</span><b class="fig">$486</b></div><div><i style="background:var(--c2)"></i><span>Dining</span><b class="fig">$312</b></div><div><i style="background:var(--c3)"></i><span>Home</span><b class="fig">$241</b></div><div><i style="background:var(--c6)"></i><span>Other</span><b class="fig">$189</b></div><div><i style="background:var(--c4)"></i><span>Gas</span><b class="fig">$148</b></div><div><i style="background:var(--c5)"></i><span>Subscriptions</span><b class="fig">$64</b></div></div></div>
+<div class="cardp tip"><div class="lbl">Budget suggestion</div><p>Dining has run over three months in a row. Raise it to $340 and trim Subscriptions to $70?</p><span class="btn pri">Review</span> <span class="btn ghost">Not now</span></div></div>
+</div></div></div></div>
+<div class="stage" style="background:#E3ECE7"><div class="cap onlight">iPhone &middot; Review inbox, dark</div><div class="ph ev dark">
+<div class="phh"><div><div class="lbl">Wednesday, Nov 25</div><h4>Review</h4></div><span class="chip">5 new</span></div>
+<div class="search"><span>Gas in October over $40</span><em>Apple Intelligence</em></div>
+<h6>Yesterday</h6>
+<div class="swipe"><div class="act">Reviewed</div><div class="tx card slid"><i class="av" style="--k:var(--c1)">TJ</i><div class="tm"><b>Trader Joe's</b><span>Groceries &middot; Sapphire Card</span></div><span class="fig">−$84.27</span></div></div>
+<div class="tx card"><i class="av" style="--k:var(--c4)">S</i><div class="tm"><b>Shell</b><span>Gas &middot; Sapphire Card</span></div><span class="fig">−$52.10</span></div>
+<h6>Earlier this week</h6>
+<div class="tx card"><i class="av" style="--k:var(--c5)">N</i><div class="tm"><b>Netflix</b><span>Subscriptions &middot; Sapphire Card</span></div><span class="fig">−$17.99</span></div><div class="tx card"><i class="av" style="--k:var(--c3)">HD</i><div class="tm"><b>Home Depot</b><span>Home &middot; Everyday Checking</span></div><span class="fig">−$146.83</span></div><div class="tx card"><i class="av" style="--k:var(--c6)">P</i><div class="tm"><b>Payroll deposit</b><span>Income &middot; Everyday Checking</span></div><span class="fig pos">+$3,420.00</span></div><div class="tx card"><i class="av" style="--k:var(--c2)">SG</i><div class="tm"><b>Sweetgreen</b><span>Dining &middot; Sapphire Card</span></div><span class="fig">−$16.45</span></div>
+<div class="hint">Swipe right to mark reviewed</div>
+<div class="tabs"><span class="on">Inbox</span><span>Accounts</span><span>Budgets</span><span>Ask</span></div></div></div>
+</div></section>
+<section class="dir" id="almanac">
+<div class="dh"><div class="num">Direction 2</div><h2>Almanac</h2><p class="feel">Warm and editorial. Your money reads like a well-set page: serif figures, paper tones, a sentence before a chart.</p></div>
+<div class="spec">
+<div class="pc"><h5>Palette</h5><div class="pm"><div class="pml">Light</div><div class="sws"><div><i style="background:#FAF6EC"></i><b>Window</b><code>#FAF6EC</code></div><div><i style="background:#F1EADA"></i><b>Sidebar</b><code>#F1EADA</code></div><div><i style="background:#211D17"></i><b>Ink</b><code>#211D17</code></div><div><i style="background:#B4532A"></i><b>Accent</b><code>#B4532A</code></div><div><i style="background:#4F6B3A"></i><b>Gain</b><code>#4F6B3A</code></div><div><i style="background:#9B2C2C"></i><b>Loss</b><code>#9B2C2C</code></div></div>
+<div class="cats"><span>Categories</span><i style="background:#B4532A" title="#B4532A"></i><i style="background:#4F6B3A" title="#4F6B3A"></i><i style="background:#C0902A" title="#C0902A"></i><i style="background:#3F5F7A" title="#3F5F7A"></i><i style="background:#8A4A6B" title="#8A4A6B"></i><i style="background:#A39A88" title="#A39A88"></i></div></div><div class="pm"><div class="pml">Dark</div><div class="sws"><div><i style="background:#1B1815"></i><b>Window</b><code>#1B1815</code></div><div><i style="background:#221E1A"></i><b>Sidebar</b><code>#221E1A</code></div><div><i style="background:#F3ECDD"></i><b>Ink</b><code>#F3ECDD</code></div><div><i style="background:#E38B5E"></i><b>Accent</b><code>#E38B5E</code></div><div><i style="background:#A5C487"></i><b>Gain</b><code>#A5C487</code></div><div><i style="background:#EC8080"></i><b>Loss</b><code>#EC8080</code></div></div>
+<div class="cats"><span>Categories</span><i style="background:#E38B5E" title="#E38B5E"></i><i style="background:#A5C487" title="#A5C487"></i><i style="background:#E3BD5E" title="#E3BD5E"></i><i style="background:#86A9C7" title="#86A9C7"></i><i style="background:#C58BAA" title="#C58BAA"></i><i style="background:#7D7466" title="#7D7466"></i></div></div></div>
+<div class="pc"><h5>Type</h5><div class="type al light"><div class="t1">Net worth is up</div><div class="t2 fig">$184,046.89</div><div class="t3">Trader Joe&rsquo;s &middot; Groceries &middot; Nov 24</div></div><p class="sm">New York (the serif that ships on Mac and iPhone) for headlines and figures, SF Pro Text for controls.</p>
+<h5 class="mt">App icon</h5><div class="icn"><svg viewBox="0 0 120 120" role="img" aria-label="Almanac icon: a serif B over a double ledger rule"><rect width="120" height="120" rx="27" fill="#F6EFDF"/><rect x="1" y="1" width="118" height="118" rx="26" fill="none" stroke="#DCD2BD" stroke-width="2"/><text x="60" y="80" text-anchor="middle" font-family='ui-serif,"New York",Georgia,serif' font-weight="700" font-size="76" fill="#211D17">B</text><path d="M26 94H94M26 101H94" stroke="#B4532A" stroke-width="3" stroke-linecap="round"/></svg><div><b>Bucksley</b><p class="sm">A serif B over a copper double rule, like the foot of a ledger column.</p></div></div></div>
+<div class="pc wide"><h5>Chart style</h5><div class="minis al light">
+<div class="mini"><div class="ml">Net worth</div><div class="ch" style="height:6.5em"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<line x1="0" x2="100" y1="71.19" y2="71.19" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="1 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/><line x1="0" x2="100" y1="45.76" y2="45.76" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="1 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/><line x1="0" x2="100" y1="20.34" y2="20.34" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="1 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="0" x2="100" y1="100" y2="100" style="stroke:var(--ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<path d="M0.00,69.15L8.27,64.75L16.55,67.63L24.82,58.64L33.09,52.71L41.36,55.42L49.64,46.10L57.91,40.34L66.18,34.75L74.45,37.12L82.73,23.90L91.00,13.47" fill="none" style="stroke:var(--ink)" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+
+<i class="pt" style="left:0.00%;top:69.15%"></i><i class="pt" style="left:8.27%;top:64.75%"></i><i class="pt" style="left:16.55%;top:67.63%"></i><i class="pt" style="left:24.82%;top:58.64%"></i><i class="pt" style="left:33.09%;top:52.71%"></i><i class="pt" style="left:41.36%;top:55.42%"></i><i class="pt" style="left:49.64%;top:46.10%"></i><i class="pt" style="left:57.91%;top:40.34%"></i><i class="pt" style="left:66.18%;top:34.75%"></i><i class="pt" style="left:74.45%;top:37.12%"></i><i class="pt" style="left:82.73%;top:23.90%"></i>
+<i class="dot" style="left:91.00%;top:13.47%"></i>
+
+</div><div class="xl" style="padding-right:9%"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div></div>
+<div class="mini"><div class="ml">Spending by category</div><div class="rank"><div><span>Groceries</span><b class="fig">$486</b><i><u style="width:100.0%;background:var(--acc)"></u></i></div><div><span>Dining</span><b class="fig">$312</b><i><u style="width:64.2%"></u></i></div><div><span>Home</span><b class="fig">$241</b><i><u style="width:49.6%"></u></i></div><div><span>Other</span><b class="fig">$189</b><i><u style="width:38.9%"></u></i></div><div><span>Gas</span><b class="fig">$148</b><i><u style="width:30.5%"></u></i></div><div><span>Subscriptions</span><b class="fig">$64</b><i><u style="width:13.2%"></u></i></div></div></div>
+<div class="mini"><div class="ml">Budget progress</div><div class="bud led"><div class="b"><div class="bh"><span>Groceries</span><b class="fig">486 <small>of 600</small></b></div><div class="rule"><u style="width:81.0%"></u><s style="left:83%"></s></div><div class="bf"><em>$114 left</em></div></div><div class="b"><div class="bh"><span>Dining</span><b class="fig">312 <small>of 300</small></b></div><div class="rule"><u style="width:100.0%;background:var(--neg)"></u><s style="left:83%"></s></div><div class="bf"><em class="neg">$12 over</em></div></div><div class="b"><div class="bh"><span>Gas</span><b class="fig">148 <small>of 200</small></b></div><div class="rule"><u style="width:74.0%"></u><s style="left:83%"></s></div><div class="bf"><em>$52 left</em></div></div></div></div></div>
+<p class="sm">Net worth is a thin ink line with a point per month and written notes. Spending is a ranked list with hairline bars. Budgets are ledger rules with a pace tick.</p></div>
+</div>
+<div class="stages">
+<div class="stage" style="background:#2A2018"><div class="cap ondark">Mac &middot; Overview, light</div><div class="mac al light">
+<aside class="sb"><div class="tl"><i></i><i></i><i></i></div>
+<div class="lbl sc">Net worth</div><div class="sbig fig">$184,047</div>
+<h6>Accounts</h6>
+<div class="lg"><span>Everyday Checking<small>Cash</small></span><b class="fig">4,812.40</b></div><div class="lg"><span>High-Yield Savings<small>Cash</small></span><b class="fig">28,450.00</b></div><div class="lg"><span>Sapphire Card<small>Credit</small></span><b class="fig neg">−1,236.18</b></div><div class="lg"><span>Brokerage<small>Investments</small></span><b class="fig">142,380.55</b></div><div class="lg"><span>Crypto<small>Investments</small></span><b class="fig">9,640.12</b></div>
+<div class="sbf">Read-only. Bucksley never moves money.</div></aside>
+<div class="main">
+<div class="bar"><span class="navp"><i class="on">Overview</i><i class="hn">Transactions</i><i class="hn">Budgets</i><i>Ask Bucksley</i></span><span class="seg"><i>3M</i><i class="on">1Y</i><i>All</i></span></div>
+<div class="lbl sc">Wednesday, November 25</div>
+<h3 class="head">Net worth is up <em>$6,147</em> this month, and $32,847 on the year.</h3>
+<div class="ch" style="height:12.5em"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<line x1="0" x2="100" y1="71.19" y2="71.19" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="1 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/><line x1="0" x2="100" y1="45.76" y2="45.76" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="1 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/><line x1="0" x2="100" y1="20.34" y2="20.34" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="1 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="0" x2="100" y1="100" y2="100" style="stroke:var(--ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<path d="M0.00,69.15L8.27,64.75L16.55,67.63L24.82,58.64L33.09,52.71L41.36,55.42L49.64,46.10L57.91,40.34L66.18,34.75L74.45,37.12L82.73,23.90L91.00,13.47" fill="none" style="stroke:var(--ink)" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+<span class="yl" style="top:71.19%">150</span><span class="yl" style="top:45.76%">165</span><span class="yl" style="top:20.34%">180</span>
+<i class="pt" style="left:0.00%;top:69.15%"></i><i class="pt" style="left:8.27%;top:64.75%"></i><i class="pt" style="left:16.55%;top:67.63%"></i><i class="pt" style="left:24.82%;top:58.64%"></i><i class="pt" style="left:33.09%;top:52.71%"></i><i class="pt" style="left:41.36%;top:55.42%"></i><i class="pt" style="left:49.64%;top:46.10%"></i><i class="pt" style="left:57.91%;top:40.34%"></i><i class="pt" style="left:66.18%;top:34.75%"></i><i class="pt" style="left:74.45%;top:37.12%"></i><i class="pt" style="left:82.73%;top:23.90%"></i>
+<i class="dot" style="left:91.00%;top:13.47%"></i>
+<span class="note" style="right:12%;top:13.47%;transform:translateY(-55%);text-align:right"><b>$184,047</b><br>today</span>
+<span class="note hn" style="left:16.55%;top:74.63%"><b>February</b><br>markets dipped</span>
+</div><div class="xl" style="padding-right:9%"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div>
+<div class="sech rule2"><b>Recent transactions</b><span class="btn ghost">See all</span></div>
+<div class="tbl"><div class="gh">Tuesday, November 24</div><div class="tr"><b>Trader Joe's</b><i class="hn">Groceries</i><span class="hn">Sapphire Card</span><span class="fig">−$84.27</span></div><div class="tr"><b>Shell</b><i class="hn">Gas</i><span class="hn">Sapphire Card</span><span class="fig">−$52.10</span></div><div class="gh">Monday, November 23</div><div class="tr"><b>Netflix</b><i class="hn">Subscriptions</i><span class="hn">Sapphire Card</span><span class="fig">−$17.99</span></div><div class="gh">Sunday, November 22</div><div class="tr"><b>Home Depot</b><i class="hn">Home</i><span class="hn">Everyday Checking</span><span class="fig">−$146.83</span></div><div class="gh">Friday, November 20</div><div class="tr"><b>Payroll deposit</b><i class="hn">Income</i><span class="hn">Everyday Checking</span><span class="fig pos">+$3,420.00</span></div><div class="tr"><b>Sweetgreen</b><i class="hn">Dining</i><span class="hn">Sapphire Card</span><span class="fig">−$16.45</span></div></div>
+</div></div></div>
+<div class="stage" style="background:#EDE4D0"><div class="cap onlight">iPhone &middot; Budgets, dark</div><div class="ph al dark">
+<div class="phh"><div><div class="lbl sc">November &middot; 5 days left</div><h4>Budgets</h4></div><span class="seg"><i class="on">Month</i><i>Year</i></span></div>
+<div class="tot"><b class="fig">$1,010</b><span>spent of $1,180 across four budgets</span></div>
+<div class="bud led"><div class="b"><div class="bh"><span>Groceries</span><b class="fig">486 <small>of 600</small></b></div><div class="rule"><u style="width:81.0%"></u><s style="left:83%"></s></div><div class="bf"><em>$114 left</em></div></div><div class="b"><div class="bh"><span>Dining</span><b class="fig">312 <small>of 300</small></b></div><div class="rule"><u style="width:100.0%;background:var(--neg)"></u><s style="left:83%"></s></div><div class="bf"><em class="neg">$12 over</em></div></div><div class="b"><div class="bh"><span>Gas</span><b class="fig">148 <small>of 200</small></b></div><div class="rule"><u style="width:74.0%"></u><s style="left:83%"></s></div><div class="bf"><em>$52 left</em></div></div><div class="b"><div class="bh"><span>Subscriptions</span><b class="fig">64 <small>of 80</small></b></div><div class="rule"><u style="width:80.0%"></u><s style="left:83%"></s></div><div class="bf"><em>$16 left</em></div></div></div>
+<div class="cardp tip"><div class="lbl sc">Bucksley suggests</div><p>Dining has run over three months in a row. Raise it to <b>$340</b> and trim Subscriptions to <b>$70</b>. Your total goes up by $30.</p><span class="btn pri">Use these</span> <span class="btn ghost">Not now</span></div>
+<div class="tabs"><span>Inbox</span><span>Accounts</span><span class="on">Budgets</span><span>Ask</span></div></div></div>
+</div></section>
+<section class="dir" id="afterhours">
+<div class="dh"><div class="num">Direction 3</div><h2>Afterhours</h2><p class="feel">Dark-first and vivid. A dashboard you want to open at night, with dense numbers and saturated color.</p></div>
+<div class="spec">
+<div class="pc"><h5>Palette</h5><div class="pm"><div class="pml">Light</div><div class="sws"><div><i style="background:#FFFFFF"></i><b>Window</b><code>#FFFFFF</code></div><div><i style="background:#F2F1FB"></i><b>Sidebar</b><code>#F2F1FB</code></div><div><i style="background:#14132B"></i><b>Ink</b><code>#14132B</code></div><div><i style="background:#5B3DF0"></i><b>Accent</b><code>#5B3DF0</code></div><div><i style="background:#3C8500"></i><b>Gain</b><code>#3C8500</code></div><div><i style="background:#DB2350"></i><b>Loss</b><code>#DB2350</code></div></div>
+<div class="cats"><span>Categories</span><i style="background:#5B3DF0" title="#5B3DF0"></i><i style="background:#5FA800" title="#5FA800"></i><i style="background:#0E9AC2" title="#0E9AC2"></i><i style="background:#E07A10" title="#E07A10"></i><i style="background:#DB2350" title="#DB2350"></i><i style="background:#A3A2B8" title="#A3A2B8"></i></div></div><div class="pm"><div class="pml">Dark</div><div class="sws"><div><i style="background:#0D0E17"></i><b>Window</b><code>#0D0E17</code></div><div><i style="background:#12131F"></i><b>Sidebar</b><code>#12131F</code></div><div><i style="background:#F2F2FA"></i><b>Ink</b><code>#F2F2FA</code></div><div><i style="background:#8A6BFF"></i><b>Accent</b><code>#8A6BFF</code></div><div><i style="background:#B6F24A"></i><b>Gain</b><code>#B6F24A</code></div><div><i style="background:#FF5C7A"></i><b>Loss</b><code>#FF5C7A</code></div></div>
+<div class="cats"><span>Categories</span><i style="background:#8A6BFF" title="#8A6BFF"></i><i style="background:#B6F24A" title="#B6F24A"></i><i style="background:#35C9F0" title="#35C9F0"></i><i style="background:#FF9F43" title="#FF9F43"></i><i style="background:#FF5C7A" title="#FF5C7A"></i><i style="background:#5B5E78" title="#5B5E78"></i></div></div></div>
+<div class="pc"><h5>Type</h5><div class="type ah dark"><div class="t1">Net worth</div><div class="t2 fig">$184,046.89</div><div class="t3">Trader Joe&rsquo;s &middot; Groceries &middot; Nov 24</div></div><p class="sm">SF Pro Display, heavy and tight, for titles. SF Mono for every figure so columns line up.</p>
+<h5 class="mt">App icon</h5><div class="icn"><svg viewBox="0 0 120 120" role="img" aria-label="Afterhours icon: three nested progress rings"><rect width="120" height="120" rx="27" fill="#0D0E17"/><g fill="none" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)"><circle cx="60" cy="60" r="40" stroke="#8A6BFF" pathLength="100" stroke-dasharray="78 100"/><circle cx="60" cy="60" r="26" stroke="#B6F24A" pathLength="100" stroke-dasharray="62 100"/><circle cx="60" cy="60" r="12" stroke="#35C9F0" pathLength="100" stroke-dasharray="86 100"/></g></svg><div><b>Bucksley</b><p class="sm">Three nested progress rings in violet, lime and cyan on near-black.</p></div></div></div>
+<div class="pc wide"><h5>Chart style</h5><div class="minis ah dark">
+<div class="mini"><div class="ml">Net worth</div><div class="ch" style="height:6.5em"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0.00,40.95L8.82,40.70L17.64,40.75L26.45,39.20L35.27,38.30L44.09,38.40L52.91,36.50L61.73,35.45L70.55,34.35L79.36,34.50L88.18,31.55L97.00,28.81L97,100L0,100Z" style="fill:var(--c1)"/><path d="M0.00,27.45L8.82,26.80L17.64,26.55L26.45,24.70L35.27,23.50L44.09,23.35L52.91,21.20L61.73,19.95L70.55,18.65L79.36,18.70L88.18,15.60L97.00,12.80L97.00,28.81L88.18,31.55L79.36,34.50L70.55,34.35L61.73,35.45L52.91,36.50L44.09,38.40L35.27,38.30L26.45,39.20L17.64,40.75L8.82,40.70L0.00,40.95Z" style="fill:var(--c3)"/><path d="M0.00,24.40L8.82,23.10L17.64,23.95L26.45,21.30L35.27,19.55L44.09,20.35L52.91,17.60L61.73,15.90L70.55,14.25L79.36,14.95L88.18,11.05L97.00,7.97L97.00,12.80L88.18,15.60L79.36,18.70L70.55,18.65L61.73,19.95L52.91,21.20L44.09,23.35L35.27,23.50L26.45,24.70L17.64,26.55L8.82,26.80L0.00,27.45Z" style="fill:var(--c2)"/>
+<path d="M0.00,40.95L8.82,40.70L17.64,40.75L26.45,39.20L35.27,38.30L44.09,38.40L52.91,36.50L61.73,35.45L70.55,34.35L79.36,34.50L88.18,31.55L97.00,28.81" fill="none" style="stroke:var(--bg)" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M0.00,27.45L8.82,26.80L17.64,26.55L26.45,24.70L35.27,23.50L44.09,23.35L52.91,21.20L61.73,19.95L70.55,18.65L79.36,18.70L88.18,15.60L97.00,12.80" fill="none" style="stroke:var(--bg)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="0" x2="100" y1="75.00" y2="75.00" style="stroke:var(--bg);stroke-opacity:.35" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="100" y1="50.00" y2="50.00" style="stroke:var(--bg);stroke-opacity:.35" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<line x1="97" x2="97" y1="0" y2="100" style="stroke:var(--ink2)" stroke-width="1" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/></svg>
+
+<i class="dot sq" style="left:97.00%;top:7.97%"></i></div><div class="xl" style="padding-right:3%"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div></div>
+<div class="mini"><div class="ml">Spending by category</div><div class="donutrow"><div class="donut"><svg viewBox="0 0 42 42" aria-hidden="true"><g transform="rotate(-90 21 21)"><circle cx="21" cy="21" r="15.9155" fill="none" style="stroke:var(--c1)" stroke-width="6" pathLength="100" stroke-dasharray="32.55 67.45" stroke-dashoffset="0.00"/><circle cx="21" cy="21" r="15.9155" fill="none" style="stroke:var(--c2)" stroke-width="6" pathLength="100" stroke-dasharray="20.47 79.53" stroke-dashoffset="-33.75"/><circle cx="21" cy="21" r="15.9155" fill="none" style="stroke:var(--c3)" stroke-width="6" pathLength="100" stroke-dasharray="15.54 84.46" stroke-dashoffset="-55.42"/><circle cx="21" cy="21" r="15.9155" fill="none" style="stroke:var(--c6)" stroke-width="6" pathLength="100" stroke-dasharray="11.93 88.08" stroke-dashoffset="-72.15"/><circle cx="21" cy="21" r="15.9155" fill="none" style="stroke:var(--c4)" stroke-width="6" pathLength="100" stroke-dasharray="9.08 90.92" stroke-dashoffset="-85.28"/><circle cx="21" cy="21" r="15.9155" fill="none" style="stroke:var(--c5)" stroke-width="6" pathLength="100" stroke-dasharray="3.24 96.76" stroke-dashoffset="-95.56"/></g></svg><div><b class="fig">$1,440</b><span>Nov</span></div></div>
+<div class="leg one"><div><i style="background:var(--c1)"></i><span>Groceries</span><b class="fig">$486</b></div><div><i style="background:var(--c2)"></i><span>Dining</span><b class="fig">$312</b></div><div><i style="background:var(--c3)"></i><span>Home</span><b class="fig">$241</b></div><div><i style="background:var(--c6)"></i><span>Other</span><b class="fig">$189</b></div><div><i style="background:var(--c4)"></i><span>Gas</span><b class="fig">$148</b></div><div><i style="background:var(--c5)"></i><span>Subscriptions</span><b class="fig">$64</b></div></div></div></div>
+<div class="mini"><div class="ml">Budget progress</div><div class="rings"><div class="ring"><div class="rg"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14.5" fill="none" style="stroke:var(--line)" stroke-width="4"/><circle cx="18" cy="18" r="14.5" fill="none" style="stroke:var(--c1)" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="81.0 100" transform="rotate(-90 18 18)"/></svg><b class="fig">81%</b></div><span>Groceries</span><em class="fig">486/600</em></div><div class="ring"><div class="rg"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14.5" fill="none" style="stroke:var(--line)" stroke-width="4"/><circle cx="18" cy="18" r="14.5" fill="none" style="stroke:var(--neg)" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 18 18)"/></svg><b class="fig neg">104%</b></div><span>Dining</span><em class="fig">312/300</em></div><div class="ring"><div class="rg"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14.5" fill="none" style="stroke:var(--line)" stroke-width="4"/><circle cx="18" cy="18" r="14.5" fill="none" style="stroke:var(--c4)" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="74.0 100" transform="rotate(-90 18 18)"/></svg><b class="fig">74%</b></div><span>Gas</span><em class="fig">148/200</em></div><div class="ring"><div class="rg"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14.5" fill="none" style="stroke:var(--line)" stroke-width="4"/><circle cx="18" cy="18" r="14.5" fill="none" style="stroke:var(--c5)" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="80.0 100" transform="rotate(-90 18 18)"/></svg><b class="fig">80%</b></div><span>Subscriptions</span><em class="fig">64/80</em></div></div></div></div>
+<p class="sm">Net worth is a stacked area showing what it is made of. Spending is a donut with the total in the middle. Budgets are rings.</p></div>
+</div>
+<div class="stages">
+<div class="stage" style="background:#E8E6F6"><div class="cap onlight">Mac &middot; Home, dark</div><div class="mac ah dark">
+<aside class="sb"><div class="tl"><i></i><i></i><i></i></div>
+<div class="nav"><span class="on">Home</span><span>Activity</span><span>Budgets</span></div>
+<h6>Accounts</h6>
+<div class="acard"><div><span>Everyday Checking</span><b class="fig">$4,812</b></div><span class="sp"><i style="height:34%;background:var(--c3)"></i><i style="height:86%;background:var(--c3)"></i><i style="height:25%;background:var(--c3)"></i><i style="height:58%;background:var(--c3)"></i><i style="height:100%;background:var(--c3)"></i><i style="height:39%;background:var(--c3)"></i><i style="height:77%;background:var(--c3)"></i><i style="height:67%;background:var(--c3)"></i></span></div><div class="acard"><div><span>High-Yield Savings</span><b class="fig">$28,450</b></div><span class="sp"><i style="height:64%;background:var(--c3)"></i><i style="height:71%;background:var(--c3)"></i><i style="height:79%;background:var(--c3)"></i><i style="height:85%;background:var(--c3)"></i><i style="height:91%;background:var(--c3)"></i><i style="height:94%;background:var(--c3)"></i><i style="height:98%;background:var(--c3)"></i><i style="height:100%;background:var(--c3)"></i></span></div><div class="acard"><div><span>Sapphire Card</span><b class="fig neg">−$1,236</b></div><span class="sp"><i style="height:25%;background:var(--c5)"></i><i style="height:81%;background:var(--c5)"></i><i style="height:34%;background:var(--c5)"></i><i style="height:100%;background:var(--c5)"></i><i style="height:53%;background:var(--c5)"></i><i style="height:91%;background:var(--c5)"></i><i style="height:34%;background:var(--c5)"></i><i style="height:62%;background:var(--c5)"></i></span></div><div class="acard"><div><span>Brokerage</span><b class="fig">$142,381</b></div><span class="sp"><i style="height:41%;background:var(--c1)"></i><i style="height:41%;background:var(--c1)"></i><i style="height:52%;background:var(--c1)"></i><i style="height:59%;background:var(--c1)"></i><i style="height:66%;background:var(--c1)"></i><i style="height:65%;background:var(--c1)"></i><i style="height:83%;background:var(--c1)"></i><i style="height:100%;background:var(--c1)"></i></span></div><div class="acard"><div><span>Crypto</span><b class="fig">$9,640</b></div><span class="sp"><i style="height:71%;background:var(--c2)"></i><i style="height:39%;background:var(--c2)"></i><i style="height:59%;background:var(--c2)"></i><i style="height:74%;background:var(--c2)"></i><i style="height:86%;background:var(--c2)"></i><i style="height:64%;background:var(--c2)"></i><i style="height:91%;background:var(--c2)"></i><i style="height:100%;background:var(--c2)"></i></span></div>
+</aside>
+<div class="main">
+<div class="hero"><div><div class="lbl">Net worth</div><div class="big fig">$184,046<small>.89</small></div><span class="chip posc fig">+21.7% 1Y</span></div>
+<span class="seg"><i>1M</i><i>3M</i><i class="on">1Y</i><i>All</i></span></div>
+<div class="keys"><span><i style="background:var(--c1)"></i>Investments <b class="fig">$142.4k</b></span><span><i style="background:var(--c3)"></i>Cash <b class="fig">$32.0k</b></span><span><i style="background:var(--c2)"></i>Crypto <b class="fig">$9.6k</b></span></div>
+<div class="ch" style="height:13em"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0.00,40.95L8.82,40.70L17.64,40.75L26.45,39.20L35.27,38.30L44.09,38.40L52.91,36.50L61.73,35.45L70.55,34.35L79.36,34.50L88.18,31.55L97.00,28.81L97,100L0,100Z" style="fill:var(--c1)"/><path d="M0.00,27.45L8.82,26.80L17.64,26.55L26.45,24.70L35.27,23.50L44.09,23.35L52.91,21.20L61.73,19.95L70.55,18.65L79.36,18.70L88.18,15.60L97.00,12.80L97.00,28.81L88.18,31.55L79.36,34.50L70.55,34.35L61.73,35.45L52.91,36.50L44.09,38.40L35.27,38.30L26.45,39.20L17.64,40.75L8.82,40.70L0.00,40.95Z" style="fill:var(--c3)"/><path d="M0.00,24.40L8.82,23.10L17.64,23.95L26.45,21.30L35.27,19.55L44.09,20.35L52.91,17.60L61.73,15.90L70.55,14.25L79.36,14.95L88.18,11.05L97.00,7.97L97.00,12.80L88.18,15.60L79.36,18.70L70.55,18.65L61.73,19.95L52.91,21.20L44.09,23.35L35.27,23.50L26.45,24.70L17.64,26.55L8.82,26.80L0.00,27.45Z" style="fill:var(--c2)"/>
+<path d="M0.00,40.95L8.82,40.70L17.64,40.75L26.45,39.20L35.27,38.30L44.09,38.40L52.91,36.50L61.73,35.45L70.55,34.35L79.36,34.50L88.18,31.55L97.00,28.81" fill="none" style="stroke:var(--bg)" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M0.00,27.45L8.82,26.80L17.64,26.55L26.45,24.70L35.27,23.50L44.09,23.35L52.91,21.20L61.73,19.95L70.55,18.65L79.36,18.70L88.18,15.60L97.00,12.80" fill="none" style="stroke:var(--bg)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="0" x2="100" y1="75.00" y2="75.00" style="stroke:var(--bg);stroke-opacity:.35" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="100" y1="50.00" y2="50.00" style="stroke:var(--bg);stroke-opacity:.35" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<line x1="97" x2="97" y1="0" y2="100" style="stroke:var(--ink2)" stroke-width="1" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/></svg>
+<span class="yl on" style="top:75.00%">50k</span><span class="yl on" style="top:50.00%">100k</span>
+<i class="dot sq" style="left:97.00%;top:7.97%"></i></div><div class="xl" style="padding-right:3%"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div>
+<div class="sech"><b>Recent activity</b><span class="btn ghost">See all</span></div>
+<div class="tx"><span class="dt fig hn">Nov 24</span><i class="av sq" style="--k:var(--c1)">TJ</i><div class="tm"><b>Trader Joe's</b></div><span class="tag hn" style="--k:var(--c1)">Groceries</span><span class="fig">−$84.27</span></div><div class="tx"><span class="dt fig hn">Nov 24</span><i class="av sq" style="--k:var(--c4)">S</i><div class="tm"><b>Shell</b></div><span class="tag hn" style="--k:var(--c4)">Gas</span><span class="fig">−$52.10</span></div><div class="tx"><span class="dt fig hn">Nov 23</span><i class="av sq" style="--k:var(--c5)">N</i><div class="tm"><b>Netflix</b></div><span class="tag hn" style="--k:var(--c5)">Subscriptions</span><span class="fig">−$17.99</span></div><div class="tx"><span class="dt fig hn">Nov 22</span><i class="av sq" style="--k:var(--c3)">HD</i><div class="tm"><b>Home Depot</b></div><span class="tag hn" style="--k:var(--c3)">Home</span><span class="fig">−$146.83</span></div><div class="tx"><span class="dt fig hn">Nov 20</span><i class="av sq" style="--k:var(--c6)">P</i><div class="tm"><b>Payroll deposit</b></div><span class="tag hn" style="--k:var(--c6)">Income</span><span class="fig pos">+$3,420.00</span></div>
+<div class="ask"><span>Ask Bucksley: how much did I spend on dining this month?</span><i class="btn pri">Ask</i></div>
+</div></div></div>
+<div class="stage" style="background:#15132C"><div class="cap ondark">iPhone &middot; Review inbox, light</div><div class="ph ah light">
+<div class="phh"><div><h4>Review</h4></div><span class="chip fig">3 of 7</span></div>
+<div class="search"><span>Subscriptions that went up</span><em>Apple Intelligence</em></div>
+<div class="deck"><i></i><i></i>
+<div class="dcard"><div class="dtop"><i class="av sq" style="--k:var(--c3)">HD</i><span class="tag" style="--k:var(--c3)">Home</span></div>
+<div class="dm">Home Depot</div><div class="da fig">−$146.83</div>
+<div class="dmeta"><span>Sun, Nov 22</span><span>Everyday Checking</span></div>
+<div class="dnote">About $60 more than your usual Home Depot visit.</div></div></div>
+<div class="dbtn"><span class="btn ghost">Change category</span><span class="btn pri">Reviewed</span></div>
+<div class="hint">Swipe right to mark reviewed</div>
+<h6>Up next</h6>
+<div class="tx"><i class="av sq" style="--k:var(--c5)">N</i><div class="tm"><b>Netflix</b><span>Subscriptions</span></div><span class="fig">−$17.99</span></div><div class="tx"><i class="av sq" style="--k:var(--c2)">SG</i><div class="tm"><b>Sweetgreen</b><span>Dining</span></div><span class="fig">−$16.45</span></div>
+<div class="tabs"><span class="on">Inbox</span><span>Accounts</span><span>Budgets</span><span>Ask</span></div></div></div>
+</div></section>
+<footer><span>Bucksley design directions, first round. All figures are sample data.</span><span>A Protomota Product</span></footer>
+</div></body></html>
