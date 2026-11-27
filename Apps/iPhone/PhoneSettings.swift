@@ -77,7 +77,7 @@ struct PhoneSettingsScreen: View {
 
             Section("About") {
                 Text("Bucksley").font(.system(size: 14, weight: .semibold))
-                Text("Free and open source (MIT). Read-only: Bucksley never moves money.").font(.system(size: 12)).foregroundStyle(palette.muted)
+                Text("Free and open source, public domain (Unlicense). Read-only: Bucksley never moves money.").font(.system(size: 12)).foregroundStyle(palette.muted)
                 Text("Version \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0") (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "0"))")
                     .font(.system(size: 12)).foregroundStyle(palette.muted)
             }
@@ -86,7 +86,7 @@ struct PhoneSettingsScreen: View {
             Section {
                 VStack(spacing: 10) {
                     ProtomotaProductPill()
-                    Text("© 2026 Protomota").font(.system(size: 12)).foregroundStyle(palette.muted)
+                    Text("A Project ATOM project").font(.system(size: 12)).foregroundStyle(palette.muted)
                 }
                 .frame(maxWidth: .infinity)
                 .listRowBackground(Color.clear)

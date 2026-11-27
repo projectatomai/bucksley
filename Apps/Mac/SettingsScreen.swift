@@ -451,7 +451,7 @@ struct SettingsScreen: View {
                     Text("Bucksley").font(palette.title(16))
                     Text("Version \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0") (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "0"))")
                         .font(.system(size: 12)).foregroundStyle(palette.muted)
-                    Text("Free and open source (MIT). Read-only: Bucksley never moves money.").font(.system(size: 12)).foregroundStyle(palette.muted)
+                    Text("Free and open source, public domain (Unlicense). Read-only: Bucksley never moves money.").font(.system(size: 12)).foregroundStyle(palette.muted)
                 }
                 Spacer()
                 if updates.isAvailable { CheckForUpdatesButton(updates: updates).buttonStyle(SecondaryButtonStyle()) }
@@ -461,7 +461,7 @@ struct SettingsScreen: View {
             HStack {
                 ProtomotaProductPill()
                 Spacer(minLength: 12)
-                Text("© 2026 Protomota").font(.system(size: 12)).foregroundStyle(palette.muted)
+                Text("A Project ATOM project").font(.system(size: 12)).foregroundStyle(palette.muted)
             }
             .padding(.top, 6)
         }

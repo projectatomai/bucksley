@@ -10,10 +10,10 @@
   <a href="https://bucksley.ai/download/"><strong>Download for Mac</strong></a> ·
   <a href="https://bucksley.ai">bucksley.ai</a> ·
   <a href="#build-it-yourself">Build it yourself</a> ·
-  <a href="LICENSE">MIT license</a>
+  <a href="LICENSE">public domain (Unlicense)</a>
 </p>
 
-<p align="center"><sub>Free · macOS 15 or later · iPhone companion on iOS 18 or later · Open source under MIT</sub></p>
+<p align="center"><sub>Free · macOS 15 or later · iPhone companion on iOS 18 or later · Open source, public domain (Unlicense)</sub></p>
 
 ---
 
@@ -74,9 +74,9 @@ Run the **BucksleyMac** scheme for the Mac app or **BucksleyPhone** for iPhone. 
 | `connect/` | A tiny Cloudflare Worker for Coinbase sign-in (it stores nothing) |
 | `brand/` | App icons for every theme |
 
-## Open source under MIT
+## Open source, public domain (Unlicense)
 
-Bucksley is free, and its source is open under the [MIT license](LICENSE). Use it, change it, ship it, sell it. Third-party packages keep their own licenses.
+Bucksley is free, and its source is open under the [public domain (Unlicense)](LICENSE). Use it, change it, ship it, sell it. Third-party packages keep their own licenses.
 
 [Website](https://bucksley.ai) · [Help](https://bucksley.ai/help/) · [Send feedback](https://protomota.com/apps?app=bucksley#feedback)
 
@@ -86,7 +86,7 @@ Bucksley is free, and its source is open under the [MIT license](LICENSE). Use i
   <a href="https://protomota.com"><img src="docs/readme/protomota-logo.png" width="40" height="40" alt="Protomota"></a>
 </p>
 
-<p align="center"><strong>Made by <a href="https://protomota.com">Protomota</a>.</strong> Free apps, open source under MIT.</p>
+<p align="center"><strong>Made by <a href="https://protomota.com">Protomota</a>.</strong> Free apps, open source and public domain (Unlicense).</p>
 
 <p align="center">
   <a href="https://opentalon.ai">OpenTalon</a> ·

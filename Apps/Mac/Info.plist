@@ -25,7 +25,7 @@
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.finance</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>© 2026 Protomota. Free and open source under the MIT license.</string>
+	<string>A Project ATOM project. Free and open source, public domain (Unlicense).</string>
 	<key>SUFeedURL</key>
 	<string>$(BUCKSLEY_UPDATE_FEED)</string>
 	<key>SUPublicEDKey</key>
