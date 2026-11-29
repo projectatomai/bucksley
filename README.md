@@ -19,6 +19,8 @@
 
 ![Bucksley for Mac: net worth over three months, spending by category, budgets and recent transactions](docs/readme/mac-overview.png)
 
+Want to help build, test, or document the app? Read the [contribution guide](CONTRIBUTING.md).
+
 ## Your whole picture, on your Mac
 
 Bucksley pulls your accounts together into one calm overview: net worth over time, what you spent this month, how each budget is doing and what changed since you last looked. It is **read-only**. Bucksley never moves money, and there is no Bucksley server holding your data. Everything lives on your Mac and in your own private iCloud.
