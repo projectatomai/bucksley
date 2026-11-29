@@ -412,7 +412,7 @@ struct AgentsScreen: View {
                 Panel {
                     VStack(alignment: .leading, spacing: 12) {
                         SectionHeader("Connect an agent")
-                        Text("Bucksley runs its own MCP server on this Mac. Nothing goes through a Protomota server.")
+                        Text("Bucksley runs its own MCP server on this Mac. MCP requests are handled locally.")
                             .font(.system(size: 13)).foregroundStyle(palette.muted).fixedSize(horizontal: false, vertical: true)
                         PillPicker(Client.allCases.map { ($0, $0.rawValue) }, selection: $client)
                             .accessibilityIdentifier("agents.client")

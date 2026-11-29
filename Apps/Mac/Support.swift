@@ -59,7 +59,7 @@ struct SupportSheet: View {
                 row("Open a Support Ticket", detail: "Free help from a real person", symbol: "headphones", tint: palette.color(2), action: .support) {
                     visit(.support, url: SupportPrompt.Links.support)
                 }
-                row("More Free Apps by Protomota", detail: "Explore more free apps from our studio", symbol: "square.grid.2x2.fill", tint: palette.color(4), action: .apps) {
+                row("More Free Apps from Project ATOM", detail: "Explore more free apps from Project ATOM", symbol: "square.grid.2x2.fill", tint: palette.color(4), action: .apps) {
                     visit(.apps, url: SupportPrompt.Links.protomotaApps)
                 }
             }

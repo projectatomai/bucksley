@@ -393,7 +393,7 @@ struct SettingsScreen: View {
         VStack(alignment: .leading, spacing: 8) {
             SectionHeader("iCloud and iPhone")
             Toggle("Share with Bucksley on my iPhone and iPad", isOn: Binding(get: { ws.settings.shareWithIPhone }, set: { v in model.updateWorkspace { $0.settings.shareWithIPhone = v } }))
-            Text("Your accounts and transactions go to your private iCloud, never to Protomota. Reviews, categories and notes you change on iPhone come back here, and your own edits always win over bank data.")
+            Text("Your accounts and transactions go to your private iCloud, not to a Bucksley server. Reviews, categories and notes you change on iPhone come back here, and your own edits always win over bank data.")
                 .font(.system(size: 12)).foregroundStyle(palette.muted).fixedSize(horizontal: false, vertical: true)
             HStack {
                 Text(model.cloudStatus).font(.system(size: 12)).foregroundStyle(palette.muted)
@@ -420,7 +420,7 @@ struct SettingsScreen: View {
             supportRow("Technical Support", "Free help from a real person", "headphones", "settings.support") { SupportPrompt.record(.support); openURL(SupportPrompt.Links.support) }
             ShareLink(item: SupportPrompt.Links.website) { supportLabel("Share Bucksley", "Send someone a link to the app", "square.and.arrow.up.fill") }
                 .buttonStyle(.plain).simultaneousGesture(TapGesture().onEnded { SupportPrompt.record(.share) })
-            supportRow("More Free Apps by Protomota", "protomota.com/apps", "square.grid.2x2.fill", "settings.apps") { SupportPrompt.record(.apps); openURL(SupportPrompt.Links.protomotaApps) }
+            supportRow("More Free Apps from Project ATOM", "projectatom.ai/apps", "square.grid.2x2.fill", "settings.apps") { SupportPrompt.record(.apps); openURL(SupportPrompt.Links.protomotaApps) }
             Text("Bucksley is free. Every feature, including support, stays free.").font(.system(size: 12)).foregroundStyle(palette.muted).padding(.top, 2)
         }
     }

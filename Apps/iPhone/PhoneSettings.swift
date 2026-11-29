@@ -68,7 +68,7 @@ struct PhoneSettingsScreen: View {
                     .accessibilityIdentifier("settings.review")
                 Button { SupportPrompt.record(.share); showShare = true } label: { row("Share Bucksley", "Tell a friend about it", "square.and.arrow.up") }
                     .accessibilityIdentifier("settings.share")
-                Button { SupportPrompt.record(.apps); openURL(SupportPrompt.Links.protomotaApps) } label: { row("More Free Apps by Protomota", "protomota.com/apps", "square.grid.2x2.fill") }
+                Button { SupportPrompt.record(.apps); openURL(SupportPrompt.Links.protomotaApps) } label: { row("More Free Apps from Project ATOM", "projectatom.ai/apps", "square.grid.2x2.fill") }
                     .accessibilityIdentifier("settings.apps")
             } header: { Text("Support Bucksley") } footer: {
                 Text("Bucksley is free. Every feature, including support, stays free.")

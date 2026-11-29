@@ -22,9 +22,9 @@ public enum SupportPrompt {
 
     public enum Links {
         public static let website = URL(string: "https://bucksley.ai/")!
-        public static let protomotaApps = URL(string: "https://protomota.com/apps")!
-        public static let feedback = URL(string: "https://protomota.com/apps?app=bucksley#feedback")!
-        public static let support = URL(string: "https://protomota.com/support?app=bucksley")!
+        public static let protomotaApps = URL(string: "https://projectatom.ai/apps")!
+        public static let feedback = URL(string: "https://projectatom.ai/apps?app=bucksley#feedback")!
+        public static let support = URL(string: "https://bucksley.ai/help/")!
     }
 
     public static func clicked(_ values: String) -> Set<Action> {

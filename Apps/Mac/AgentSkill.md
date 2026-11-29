@@ -7,7 +7,7 @@ metadata:
 
 # Bucksley MCP
 
-Bucksley keeps the user's accounts and transactions on their Mac and in their own iCloud. Its MCP server runs from the app itself, so nothing goes through a Protomota server. No tool can move money. [Download](https://bucksley.ai/download/)
+Bucksley keeps the user's accounts and transactions on their Mac and in their own iCloud. Its MCP server runs from the app itself, so MCP requests stay local. No tool can move money. [Download](https://bucksley.ai/download/)
 
 ## Connect
 

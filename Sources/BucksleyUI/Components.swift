@@ -257,21 +257,21 @@ public struct PillPicker<Value: Hashable>: View {
     }
 }
 
-/// The shared "A Protomota Product" brand pill, copied from Inkspring and Jotley: black capsule,
+/// The shared "A Project ATOM app" brand pill, copied from Inkspring and Jotley: black capsule,
 /// 22 pt logo, white semibold label, the same in every theme and appearance.
 public struct ProtomotaProductPill: View {
     public init() {}
     public var body: some View {
-        Link(destination: URL(string: "https://protomota.com/")!) {
+        Link(destination: URL(string: "https://projectatom.ai/")!) {
             HStack(spacing: 10) {
-                Image("ProtomotaLogo")
+                Image("ProjectAtomLogo")
                     .renderingMode(.original)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 22, height: 22)
                     .clipShape(.rect(cornerRadius: 6))
                     .accessibilityHidden(true)
-                Text("A Protomota Product")
+                Text("A Project ATOM app")
                     .font(.system(size: 13.5, weight: .semibold))
                     .lineLimit(1)
                 Image(systemName: "arrow.up.right")
@@ -290,7 +290,7 @@ public struct ProtomotaProductPill: View {
         .buttonStyle(.plain)
         .accessibilityIdentifier("settings.protomotaProduct")
         #if os(macOS)
-        .help("Visit protomota.com")
+        .help("Visit projectatom.ai")
         #endif
     }
 }
