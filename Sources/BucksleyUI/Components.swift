@@ -262,7 +262,7 @@ public struct PillPicker<Value: Hashable>: View {
 public struct ProtomotaProductPill: View {
     public init() {}
     public var body: some View {
-        Link(destination: URL(string: "https://projectatom.ai/")!) {
+        Link(destination: URL(string: "https://jobley.ai/volunteer/")!) {
             HStack(spacing: 10) {
                 Image("ProjectAtomLogo")
                     .renderingMode(.original)
@@ -290,7 +290,7 @@ public struct ProtomotaProductPill: View {
         .buttonStyle(.plain)
         .accessibilityIdentifier("settings.protomotaProduct")
         #if os(macOS)
-        .help("Visit projectatom.ai")
+        .help("Explore Project ATOM volunteer work")
         #endif
     }
 }
