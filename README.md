@@ -57,7 +57,7 @@ The iPhone app is a companion to the Mac app. Your Mac does the syncing and the 
 You need a Mac with Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```sh
-git clone https://github.com/protomota/bucksley.git
+git clone https://github.com/projectatomai/bucksley.git
 cd bucksley
 swift test                 # BucksleyKit tests
 xcodegen generate          # creates Bucksley.xcodeproj from project.yml
@@ -78,21 +78,17 @@ Run the **BucksleyMac** scheme for the Mac app or **BucksleyPhone** for iPhone. 
 
 Bucksley is free, and its source is open under the [public domain (Unlicense)](LICENSE). Use it, change it, ship it, sell it. Third-party packages keep their own licenses.
 
-[Website](https://bucksley.ai) · [Help](https://bucksley.ai/help/) · [Send feedback](https://protomota.com/apps?app=bucksley#feedback)
+[Website](https://bucksley.ai) · [Help](https://bucksley.ai/help/) · [Send feedback](https://projectatom.ai/apps?app=bucksley#feedback)
 
 ---
 
-<p align="center">
-  <a href="https://protomota.com"><img src="docs/readme/protomota-logo.png" width="40" height="40" alt="Protomota"></a>
-</p>
-
-<p align="center"><strong>Made by <a href="https://protomota.com">Protomota</a>.</strong> Free apps, open source and public domain (Unlicense).</p>
+<p align="center"><strong>A <a href="https://projectatom.ai/">Project ATOM</a> app.</strong> Free, open source, and in the public domain (Unlicense).</p>
 
 <p align="center">
   <a href="https://opentalon.ai">OpenTalon</a> ·
   <a href="https://inkspring.ai">Inkspring</a> ·
   <a href="https://jotley.ai">Jotley</a> ·
-  <a href="https://glimmertoday.com">Glimmer</a> ·
+  <a href="https://glimmertoday.ai">Glimmer</a> ·
   <a href="https://pulsecanvas.ai">PulseCanvas</a> ·
   <a href="https://voxley.si">Voxley</a> ·
   <a href="https://textley.ai">Textley</a> ·
@@ -100,4 +96,4 @@ Bucksley is free, and its source is open under the [public domain (Unlicense)](L
   <a href="https://bucksley.ai">Bucksley</a>
 </p>
 
-<p align="center"><a href="https://lab.protomota.com">Join the Lab</a> · <a href="https://newsletter.protomota.com">Newsletter</a> · <a href="https://protomota.com/open-source">Open source at Protomota</a></p>
+<p align="center"><a href="https://projectatom.ai/apps">Project ATOM apps</a> · <a href="https://projectatom.ai/apps#open-source">Open-source projects</a></p>
