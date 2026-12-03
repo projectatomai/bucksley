@@ -59,7 +59,7 @@ The iPhone app is a companion to the Mac app. Your Mac does the syncing and the 
 You need a Mac with Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```sh
-git clone https://github.com/projectatomai/bucksley.git
+git clone https://branchwell.ai/bucksley/app.git bucksley
 cd bucksley
 swift test                 # BucksleyKit tests
 xcodegen generate          # creates Bucksley.xcodeproj from project.yml
