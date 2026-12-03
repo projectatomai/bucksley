@@ -21,6 +21,12 @@
 
 Want to help build, test, or document the app? Read the [contribution guide](CONTRIBUTING.md).
 
+## Language: Rust first
+
+Rust is our programming language of choice across all of our products, this one included. New apps, features, tools, services and firmware are written in Rust. Web pages may use HTML, CSS and JavaScript where a browser needs them, with Rust compiled to WebAssembly where it fits. Do not start new work in Swift or any other platform-only language.
+
+Status: This app is written in Swift today. It is a candidate to port to Rust. Keep the working Swift code running until the port is planned; don't rewrite it piecemeal.
+
 ## Your whole picture, on your Mac
 
 Bucksley pulls your accounts together into one calm overview: net worth over time, what you spent this month, how each budget is doing and what changed since you last looked. It is **read-only**. Bucksley never moves money, and there is no Bucksley server holding your data. Everything lives on your Mac and in your own private iCloud.
